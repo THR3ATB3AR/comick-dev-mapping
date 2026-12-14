@@ -57,12 +57,12 @@ if __name__ == "__main__":
         output_dir="database",
         prefix="comick_anime",
         animeapi_filepath="database/raw/animeapi.json",
-        pretty=True 
+        pretty=False 
     )
 
     process_comick_raw(
         raw_filepath="database/raw/comick_manga_raw.json",
         output_dir="database",
         prefix="comick_manga",
-        pretty=True
+        pretty=False
     )
