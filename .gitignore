@@ -4,3 +4,4 @@ generator/__pycache__/mapper.cpython-314.pyc
 generator/__pycache__/misc.cpython-314.pyc
 database/raw/animeapi.json
 database/raw/
+! database/raw/counts.json
