@@ -1,0 +1,48 @@
+name: Update Comick Mappings
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch: 
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install requests orjson
+          fi
+
+      - name: Run scraper and mapper
+        run: |
+          python main.py
+
+      - name: Commit and push updated mappings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add database/
+          if git diff --staged --quiet; then
+            echo "No changes in mapping files. Skipping commit."
+          else
+            git commit -m "chore: update comick mappings ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
